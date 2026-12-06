@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#06b6d4">
+  <title>Smart Campus Management System: An Object-Oriented Approach</title>
+  <meta name="description" content="Interactive companion to a poster on inheritance and polymorphism, built around a Smart Campus Management System. AMTICS, UTU.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#hero">Smart Campus OOD</a>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#principles">Ideas</a>
+      <a href="#classes">Classes</a>
+      <a href="#usecases">Roles</a>
+      <a href="#payment">Fee payment</a>
+      <a href="#architecture">Layers</a>
+      <a href="#quality">Tests</a>
+      <a href="#impact">Wrap-up</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="blob a" aria-hidden="true"></div>
+      <div class="blob b" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1>Smart Campus Management System</h1>
+        <p class="sub">How inheritance and polymorphism keep one campus app easy to grow.</p>
+        <p class="byline">Koshti Harshal (202303103510351) &middot; AMTICS, UTU &middot; <a href="assets/poster.pdf">Download the poster (PDF)</a></p>
+
+        <div class="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="demo-title">Try it: one call, different results</h2>
+          <p class="demo-lead">The variable <code>f</code> is a <code>Fee</code>. Choose what kind of fee it really is. The same <code>calculateAmount()</code> call gives that fee's own answer.</p>
+
+          <div class="demo-grid">
+            <div>
+              <div class="seg" role="radiogroup" aria-label="Fee type" id="hero-type"></div>
+              <div class="param" id="hero-param"></div>
+              <pre class="code" id="hero-code" aria-label="Java code"></pre>
+            </div>
+            <div class="result">
+              <dl aria-live="polite">
+                <div><dt>Declared as</dt><dd>Fee</dd></div>
+                <div><dt>Really is</dt><dd id="hero-runtime"></dd></div>
+                <div><dt>Method that ran</dt><dd id="hero-method"></dd></div>
+              </dl>
+              <p class="amount" id="hero-amount"></p>
+              <p class="note">Rates are made up for the demo, not real university fees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="wrap two">
+        <div>
+          <h2>The problem</h2>
+          <p class="lead">Campus data is often spread over separate or manual systems. That means duplicate data, delays and records that disagree.</p>
+          <p>This project puts students, faculty, courses, attendance, fees and notifications into one application. The goal is to use object-oriented design, mainly <strong>inheritance</strong> and <strong>polymorphism</strong>, so the code is reusable, easy to extend and easy to maintain.</p>
+        </div>
+        <div>
+          <h3>What the system does</h3>
+          <ul class="ticks">
+            <li>Keeps student, faculty and staff records in one place.</li>
+            <li>Handles courses, timetables and attendance.</li>
+            <li>Takes fee payments and issues receipts.</li>
+            <li>Sends alerts by email, SMS and app.</li>
+            <li>Shares common code through parent classes.</li>
+            <li>Lets you add new user types and services with little change.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles" class="tint">
+      <div class="wrap">
+        <h2>Four ideas behind the design</h2>
+        <p class="lead">Inheritance and polymorphism do the main work. The other two support them.</p>
+
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Ideas">
+            <button role="tab" data-tab="inh" aria-selected="true">Inheritance</button>
+            <button role="tab" data-tab="poly" aria-selected="false">Polymorphism</button>
+            <button role="tab" data-tab="enc" aria-selected="false">Encapsulation</button>
+            <button role="tab" data-tab="abs" aria-selected="false">Abstraction</button>
+          </div>
+
+          <div class="panel" data-panel="inh">
+            <p><strong>Write shared code once, in a parent class.</strong> Student, Faculty and Admin all get <code>login()</code> from <code>CampusUser</code> without repeating it.</p>
+            <pre class="code"><span class="k">public abstract class</span> <span class="t">CampusUser</span> {
+    <span class="k">public</span> String <span class="m">login</span>() { <span class="c">/* written once */</span> }
+}
+
+<span class="k">public class</span> <span class="t">Student</span> <span class="k">extends</span> <span class="t">CampusUser</span> {
+    <span class="k">private</span> String rollNo;   <span class="c">// only what is new</span>
+}</pre>
+          </div>
+
+          <div class="panel" data-panel="poly" hidden>
+            <p><strong>The same call can do different things.</strong> What happens depends on the real object behind the variable, not the variable's type.</p>
+            <pre class="code"><span class="t">Fee</span> f = <span class="k">new</span> <span class="t">HostelFee</span>(<span class="s">"Double"</span>);
+f.<span class="m">calculateAmount</span>();     <span class="c">// runs HostelFee's version</span>
+
+<span class="t">Notification</span> n = <span class="k">new</span> <span class="t">SMSNotification</span>(phone, msg);
+n.<span class="m">send</span>();                <span class="c">// runs SMSNotification's version</span></pre>
+          </div>
+
+          <div class="panel" data-panel="enc" hidden>
+            <p><strong>Keep data and the code that changes it together.</strong> A fee's status is private. The only way to mark it paid is <code>pay()</code>, which refuses to run twice.</p>
+            <pre class="code"><span class="k">private</span> String status = <span class="s">"Pending"</span>;
+
+<span class="k">public void</span> <span class="m">pay</span>() {
+    <span class="k">if</span> (<span class="s">"Paid"</span>.equals(status)) <span class="k">throw new</span> IllegalStateException();
+    status = <span class="s">"Paid"</span>;
+}</pre>
+          </div>
+
+          <div class="panel" data-panel="abs" hidden>
+            <p><strong>The parent says what to do. The child says how.</strong> <code>Fee</code> promises an amount but does not say how to work it out.</p>
+            <pre class="code"><span class="k">public abstract double</span> <span class="m">calculateAmount</span>();   <span class="c">// Fee: the what</span>
+
+<span class="k">public double</span> <span class="m">calculateAmount</span>() {                <span class="c">// LibraryFine: the how</span>
+    <span class="k">return</span> Math.min(daysLate * <span class="n">5</span>, <span class="n">1000</span>);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASS EXPLORER -->
+    <section id="classes">
+      <div class="wrap">
+        <h2>The classes</h2>
+        <p class="lead">Pick a family, then click a class. Dimmed items are inherited. Marked items are changed by that class.</p>
+
+        <div class="tabs" data-explorer>
+          <div class="tablist" role="tablist" aria-label="Class family" id="hier-tabs"></div>
+          <div class="explorer">
+            <div class="tree" id="tree"></div>
+            <div class="detail" id="detail" aria-live="polite"></div>
+          </div>
+          <p class="note" id="relations"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLES -->
+    <section id="usecases" class="tint">
+      <div class="wrap">
+        <h2>Same login, different dashboard</h2>
+        <p class="lead">Choose a role. Its actions light up, and <code>getDashboard()</code> returns that role's own dashboard through the shared <code>CampusUser</code> type.</p>
+
+        <div class="seg" role="radiogroup" aria-label="Role" id="role-seg"></div>
+        <div class="uc-grid">
+          <ul class="uc-list" id="uc-list"></ul>
+          <div class="uc-dash">
+            <pre class="code" id="uc-code" aria-label="Java code"></pre>
+            <div id="uc-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment">
+      <div class="wrap">
+        <h2>Pay a fee, step by step</h2>
+        <p class="lead">Pick a fee and how to be notified, then run the seven steps one at a time. Watch which class answers when the system asks for the amount.</p>
+
+        <div class="sim">
+          <div class="sim-left">
+            <h3>Pending fees</h3>
+            <div id="sim-fees" class="fee-list"></div>
+            <h3>Notify me by</h3>
+            <div class="seg" role="radiogroup" aria-label="Notification channel" id="sim-channel"></div>
+            <div class="sim-actions">
+              <button class="btn primary" id="sim-next"></button>
+              <button class="btn" id="sim-all">Run all</button>
+              <button class="btn ghost" id="sim-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="sim-right">
+            <ol class="steps" id="sim-steps"></ol>
+            <div class="log" id="sim-log" aria-live="polite"></div>
+            <div class="receipt" id="sim-receipt" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYERS -->
+    <section id="architecture" class="tint">
+      <div class="wrap">
+        <h2>Three layers</h2>
+        <p class="lead">Keeping the layers apart makes the app easier to organise, test and maintain.</p>
+        <div class="layers" id="layers"></div>
+      </div>
+    </section>
+
+    <!-- TESTS -->
+    <section id="quality">
+      <div class="wrap">
+        <h2>Check that it works</h2>
+        <p class="lead">These checks run in your browser. Then add a brand-new fee type and run them again. Nothing existing has to change.</p>
+        <div class="sim-actions">
+          <button class="btn primary" id="qa-run">Run checks</button>
+          <button class="btn" id="qa-add">Add ExamFee</button>
+        </div>
+        <p class="note" id="qa-status" aria-live="polite"></p>
+        <div id="qa-out" class="qa-out"></div>
+      </div>
+    </section>
+
+    <!-- WRAP-UP -->
+    <section id="impact" class="tint">
+      <div class="wrap">
+        <h2>Wrap-up</h2>
+        <div class="three">
+          <div>
+            <h3>What you gain</h3>
+            <ul class="ticks">
+              <li>Less repeated code.</li>
+              <li>New user types and services are easy to add.</li>
+              <li>Easier testing and maintenance.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What could come next</h3>
+            <ul class="ticks">
+              <li>Face-recognition attendance.</li>
+              <li>Cloud deployment for many campuses.</li>
+              <li>Mobile app with push notifications.</li>
+              <li>Room and energy monitoring with IoT.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What to watch</h3>
+            <ul class="ticks warn">
+              <li>Deep inheritance gets hard to maintain. Here it stays two levels deep.</li>
+              <li>Student and payment data must be protected.</li>
+              <li>Attendance, fees and courses must stay consistent.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="conclusion"><strong>In short:</strong> inheritance and polymorphism let the system reuse shared behaviour and add new users, fees and notifications without rewriting what already works.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Koshti Harshal (202303103510351) &middot; AMTICS, UTU &middot; <a href="https://github.com/KoshtiHarshal">github.com/KoshtiHarshal</a></p>
+      <p>Run the Java version (JDK 17+): <code>javac -d out src/main/java/campus/*.java &amp;&amp; java -cp out campus.Main</code></p>
+    </div>
+  </footer>
+
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
